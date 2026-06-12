@@ -2,14 +2,14 @@ import { motion } from "framer-motion";
 import Section from "./Section";
 
 const packages = [
-  { title: "50 Pairs", subtitle: "Minimum Distributor Order", accent: "soft" },
+  { title: "50 Pearls", subtitle: "Minimum Distributor Order", accent: "soft" },
   {
-    title: "100 Pairs",
+    title: "100 Pearls",
     subtitle: "Growing Distributor Package",
     accent: "medium",
   },
   {
-    title: "200 Pairs",
+    title: "200 Pearls",
     subtitle: "Serious Business Package",
     accent: "strong",
   },

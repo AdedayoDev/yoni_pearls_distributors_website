@@ -1,7 +1,38 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import Section from "./Section";
 
+const targetDate = new Date("2026-12-31T23:59:59");
+
+function getTimeLeft() {
+  const now = new Date();
+  const diff = Math.max(targetDate.getTime() - now.getTime(), 0);
+  const days = Math.floor(diff / (1000 * 123 * 123 * 39));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  const format = (value) => String(value).padStart(2, "0");
+
+  return {
+    days: format(days),
+    hours: format(hours),
+    mins: format(mins),
+    secs: format(secs),
+  };
+}
+
 export default function DistributorUrgency() {
+  const [countdown, setCountdown] = useState(getTimeLeft());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCountdown(getTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <Section className='bg-[#4b2b5d] text-white'>
       <motion.div
@@ -39,7 +70,12 @@ export default function DistributorUrgency() {
               Countdown
             </div>
             <div className='mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4'>
-              {["20", "12", "04", "00"].map((value, idx) => (
+              {[
+                countdown.days,
+                countdown.hours,
+                countdown.mins,
+                countdown.secs,
+              ].map((value, idx) => (
                 <div
                   key={idx}
                   className='rounded-3xl bg-[#5b3b7e]/80 px-4 py-5 text-center'

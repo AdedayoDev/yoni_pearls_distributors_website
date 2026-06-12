@@ -18,7 +18,7 @@ export default function DemandSection() {
           <p className='text-base leading-8 text-slate-600 sm:text-lg'>
             We currently sell Yoni Pearls at{" "}
             <span className='font-semibold text-[#8c4f96]'>
-              ₦1,500 per pair
+              ₦1,500 per pearl
             </span>{" "}
             and customers continue to purchase consistently.
           </p>
@@ -37,7 +37,7 @@ export default function DemandSection() {
                   <span className='font-semibold text-[#8c4f96]'>₦1,000</span>
                 </div>
                 <div className='rounded-3xl bg-[#fde7f3] p-4 text-sm text-slate-700'>
-                  Profit Per Pair:{" "}
+                  Profit Per Pearl:{" "}
                   <span className='font-semibold text-[#8c4f96]'>₦500</span>
                 </div>
               </div>
@@ -47,7 +47,7 @@ export default function DemandSection() {
                 Monthly Goal
               </div>
               <div className='mt-4 text-2xl font-semibold text-[#5b3170]'>
-                200 Pairs Sold × ₦500 Profit = ₦100,000 Monthly Profit
+                200 Pearls Sold × ₦500 Profit = ₦100,000 Monthly Profit
               </div>
             </div>
           </div>
@@ -55,7 +55,6 @@ export default function DemandSection() {
 
         <div className='rounded-[2rem] border border-[#f0e4f4] bg-white p-7 shadow-soft'>
           <div className='mt-8 space-y-5 text-slate-600'>
-          
             <div className='grid gap-4 sm:grid-cols-2'>
               {[
                 "High demand for women’s wellness",
